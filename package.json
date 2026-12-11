@@ -1,0 +1,28 @@
+{
+  "name": "chore-loom",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/rules.test.mjs",
+    "test:e2e": "playwright test",
+    "cli": "node tools/cli.mjs",
+    "mcp": "node tools/mcp.mjs"
+  },
+  "dependencies": {
+    "@mlc-ai/web-llm": "0.2.89",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "typescript": "5.9.3",
+    "vite": "^7.3.8"
+  }
+}

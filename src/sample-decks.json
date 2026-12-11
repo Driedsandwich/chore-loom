@@ -1,0 +1,97 @@
+{
+  "festival": {
+    "cards": [
+      {
+        "line": 1,
+        "title": "Notice",
+        "notice": "Notice means spotting a need",
+        "plan": "Maybe: Check if the poster sizes are correct",
+        "remember": "Remember means tracking a future need",
+        "execute": "Execute means doing the visible task"
+      },
+      {
+        "line": 2,
+        "title": "Notice",
+        "notice": "Notice means spotting a need",
+        "plan": "Maybe: Arrange a rehearsal",
+        "remember": "Remember means tracking a future need",
+        "execute": "Execute means doing the visible task"
+      },
+      {
+        "line": 3,
+        "title": "Check",
+        "notice": "Notice means spotting a need",
+        "plan": "Maybe: Check which room is free",
+        "remember": "Remember means tracking a future need",
+        "execute": "Execute means doing the visible task"
+      },
+      {
+        "line": 4,
+        "title": "Remember",
+        "notice": "Notice means spotting a need",
+        "plan": "Maybe: Return the borrowed tape",
+        "remember": "Remember means tracking a future need",
+        "execute": "Execute means doing the visible task"
+      }
+    ],
+    "event": "Who will take over following the work on Monday?"
+  },
+  "household": {
+    "cards": [
+      {
+        "line": 1,
+        "title": "Notice",
+        "notice": "Notice means spotting a need; plan means checking options or arranging next steps; remember means tracking a future need or reminding someone; execute means doing the visible task.",
+        "plan": "Maybe: I noticed we were low on detergent, compared refill sizes, and remembered to add it to the list.",
+        "remember": "Remember means tracking a future need or reminding someone; execute means doing the visible task.",
+        "execute": "Maybe: I checked both work schedules and reminded B to leave the recycling out."
+      },
+      {
+        "line": 2,
+        "title": "Action",
+        "notice": "Notice means spotting a need; plan means checking options or arranging next steps; remember means tracking a future need or reminding someone; execute means doing the visible task.",
+        "plan": "Maybe: I bought the detergent and put it away.",
+        "remember": "Remember means tracking a future need or reminding someone; execute means doing the visible task.",
+        "execute": "Maybe: I noticed the clean towels were still in the dryer and folded them."
+      }
+    ],
+    "event": "Who will take over following up on the detergent and clean towels?"
+  },
+  "sharehouse": {
+    "cards": [
+      {
+        "line": 1,
+        "title": "Check Bin Sizes",
+        "notice": "Notice: Spotting a need",
+        "plan": "Plan: Check options or arrange next steps",
+        "remember": "Remember: Tracking a future need or reminding someone",
+        "execute": "Execute: Doing the visible task"
+      },
+      {
+        "line": 2,
+        "title": "Buy Bin Bags",
+        "notice": "Notice: Spotting a need",
+        "plan": "Plan: Check options or arrange next steps",
+        "remember": "Remember: Tracking a future need or reminding someone",
+        "execute": "Execute: Doing the visible task"
+      },
+      {
+        "line": 3,
+        "title": "Swap Cleaning Rota",
+        "notice": "Notice: Spotting a need",
+        "plan": "Plan: Check options or arrange next steps",
+        "remember": "Remember: Tracking a future need or reminding someone",
+        "execute": "Execute: Doing the visible task"
+      },
+      {
+        "line": 4,
+        "title": "Return Spare Keys",
+        "notice": "Notice: Spotting a need",
+        "plan": "Plan: Check options or arrange next steps",
+        "remember": "Remember: Tracking a future need or reminding someone",
+        "execute": "Execute: Doing the visible task"
+      }
+    ],
+    "event": "Who will take over following up on the bin bags and the spare keys?"
+  }
+}
