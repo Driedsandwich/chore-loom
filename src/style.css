@@ -62,6 +62,7 @@ h1, h2, h3, h4 { font-family: var(--display); }
 .hero-actions .primary span { font-size: 19px; line-height: .9; }
 .notes-link { font-size: 14px; }
 .notes-link span { margin-left: 4px; }
+.hero-hint { margin-top: 9px; color: var(--muted); font-size: 13px; line-height: 1.5; }
 .trust { padding: 0; margin: 19px 0 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 17px; font-size: 12px; color: #5f5265; font-weight: 650; }
 .trust span { color: var(--plum); margin-right: 4px; font-weight: 900; }
 .hero-art { position: relative; min-width: 0; min-height: 345px; isolation: isolate; }
@@ -90,9 +91,11 @@ h1, h2, h3, h4 { font-family: var(--display); }
 .scenes { display: flex; flex-wrap: wrap; gap: 7px; }
 .scene-button { min-height: 38px; padding: 8px 14px; font-weight: 700; font-size: 13px; border: 1px solid #cdbed5; border-radius: 100px; background: var(--white); }
 .scene-button[aria-pressed='true'] { border-color: var(--plum); background: var(--plum); color: white; }
+.shuffle-control { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.shuffle-control p { max-width: 28ch; line-height: 1.4; }
 .shuffle-button { min-height: 38px; padding: 7px 12px; white-space: nowrap; font-size: 13px; }
 .shuffle-button span { font-size: 18px; line-height: 1; }
-.board-status { margin: 0 0 13px; color: var(--muted); font-size: 13px; }
+.board-status:not(:empty) { margin-bottom: 13px; padding: 9px 12px; border-radius: 8px; background: var(--lilac); color: var(--ink); font-size: 14px; font-weight: 650; }
 .balance { margin-bottom: 16px; padding: 12px 15px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
 .balance-summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 10px; font-size: 13px; }
 .balance-meter { display: flex; overflow: hidden; height: 7px; margin: 7px 0 5px; border-radius: 8px; background: #ede7ef; }
@@ -142,6 +145,8 @@ h1, h2, h3, h4 { font-family: var(--display); }
 .notes-body p, .charter-body p { color: var(--muted); font-size: 13px; line-height: 1.5; margin-top: 6px; }
 textarea { display: block; margin: 10px 0; width: 100%; border-radius: 8px; border: 1px solid #c7b7d0; padding: 9px 10px; resize: vertical; line-height: 1.5; font-size: 14px; background: #fcf8fd; }
 .notes-actions, .panel-actions, .charter-checks { display: flex; flex-wrap: wrap; gap: 8px; }
+.notes-actions { margin-top: 12px; gap: 12px 20px; }
+.notes-actions > div { flex: 1 1 235px; }
 .panel-actions { margin-top: 10px; }
 .charter-checks { gap: 9px 18px; margin-block: 12px; font-size: 14px; }
 .charter-checks input { accent-color: var(--plum); }

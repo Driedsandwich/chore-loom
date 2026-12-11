@@ -52,14 +52,14 @@ let session = 0;
 let proposal: ReturnType<typeof proposeShuffle> | undefined;
 let dragging: string | undefined;
 
-function revealBoard() {
-  board.focus({ preventScroll: true });
-  board.scrollIntoView({ block: 'start' });
+function revealBoard({ focus = true, smooth = false } = {}) {
+  if (focus) board.focus({ preventScroll: true });
+  const animate = smooth && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  board.scrollIntoView({ block: 'start', behavior: animate ? 'smooth' : 'auto' });
 }
 
 function showStatus(message: string) {
   status.textContent = message;
-  status.hidden = !message;
 }
 
 function renderAI() {
@@ -67,10 +67,10 @@ function renderAI() {
   get('mode').textContent = modeText;
   get('mode').classList.toggle('live-mode', modeText === 'Local AI ready');
   const messages: Record<Mode, string> = {
-    checking: 'Checking for WebGPU. The fictional samples are ready now.',
-    unsupported: 'Sample mode. This device lacks compatible WebGPU support. You can play a sample or make a rules draft.',
-    off: 'Local AI downloads model files on first use. Notes stay on this device.',
-    loading: `Sample mode · Loading local AI (${Math.round(progress * 100)}%). You can play a sample while it loads.`,
+    checking: 'You can play a sample or make a rules draft while we check for WebGPU.',
+    unsupported: 'You can play a sample or make a rules draft. Local AI needs WebGPU support on this device.',
+    off: '',
+    loading: `You can play a sample or make a rules draft while AI loads (${Math.round(progress * 100)}%).`,
     ready: 'Local AI is ready. Generate cards using the notes above.',
     running: 'Reading the notes on this device…',
     error: 'Local AI could not start. Retry, try a sample or make a rules draft.',
@@ -144,7 +144,7 @@ function renderBalance() {
   }
   const summary = node('div', 'balance-summary');
   summary.append(node('strong', '', 'Load balance'), node('span', '', `A ${scores.A} pts · B ${scores.B} pts${scores.open ? ` · ${scores.open} unassigned` : ''}`));
-  balance.append(summary, meter, node('p', 'balance-note', 'Points are a conversation starter. Each card starts at 1; a supported Notice, Plan or Remember adds 1.'));
+  balance.append(summary, meter, node('p', 'balance-note', 'Each card starts at 1 point. Each supported Notice, Plan or Remember adds 1. “Possible” steps are for discussion only.'));
 }
 
 function changeOwner(id: string, owner: Owner, restoreFocus = false) {
@@ -295,12 +295,13 @@ function loadScene(scene: (typeof scenes)[number], focusBoard = false) {
     if (!sampleOutputs[scene.id]) throw new Error('Sample output unavailable');
     const deck = resolveDeck(scene.notes, sampleOutputs[scene.id]);
     setDeck(deck, `${scene.group} · CPU-generated sample`);
-    showStatus(`${deck.cards.length} fictional cards loaded. Open a source, or move a card to hand it over.`);
+    const count = deck.cards.length;
+    showStatus(`${count} ${count === 1 ? 'card' : 'cards'} dealt to this week’s board. Use “Move…” to hand a card to the other player.`);
   } catch {
     setDeck({ cards: [], event: '' }, scene.group);
     showStatus('Sample output unavailable. You can still read the fictional notes.');
   }
-  if (focusBoard) revealBoard();
+  revealBoard({ focus: focusBoard, smooth: true });
 }
 
 for (const scene of scenes) {
@@ -417,7 +418,6 @@ generateButton.onclick = async () => {
 };
 
 notes.maxLength = MAX_NOTES;
-showStatus('');
 renderBoard();
 renderAI();
 void (async () => {

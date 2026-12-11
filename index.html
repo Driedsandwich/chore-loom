@@ -32,9 +32,10 @@
         <h1 id="intro">Share the work<br class="hero-break"> of <em>noticing.</em></h1>
         <p class="lead">Women and girls often carry the hidden planning in homes and student teams. Turn a week of notes into cards and share the work behind each task.</p>
         <div class="hero-actions">
-          <button class="button primary" id="try-sample" type="button">Try a sample <span aria-hidden="true">↗</span></button>
-          <button class="text-button notes-link" id="open-notes" type="button">Use your own notes <span aria-hidden="true">→</span></button>
+          <button class="button primary" id="try-sample" type="button" aria-describedby="sample-hint">Try a sample <span aria-hidden="true">↗</span></button>
+          <button class="text-button notes-link" id="open-notes" type="button" aria-describedby="sample-hint">Use your own notes <span aria-hidden="true">→</span></button>
         </div>
+        <p class="hero-hint" id="sample-hint">Sample mode opens a fictional week. Try your own notes now with a rules draft.</p>
         <ul class="trust" aria-label="Cost and privacy">
           <li><span aria-hidden="true">✓</span> Notes stay on this device</li>
           <li><span aria-hidden="true">✓</span> Free to play</li>
@@ -62,11 +63,14 @@
           <h2 id="board-title">This week’s board</h2>
           <p id="board-caption" aria-live="polite">Two players, one screen. Start with a fictional week.</p>
         </header>
+        <p id="board-status" class="board-status" role="status"></p>
         <div class="scene-row">
           <div id="scenes" class="scenes" role="group" aria-label="Fictional sample scenes"></div>
-          <button class="button outline shuffle-button" id="shuffle" disabled type="button"><span aria-hidden="true">⇄</span> Draw a shuffle</button>
+          <div class="shuffle-control">
+            <button class="button outline shuffle-button" id="shuffle" disabled type="button" aria-describedby="shuffle-hint"><span aria-hidden="true">⇄</span> Draw a shuffle</button>
+            <p class="muted" id="shuffle-hint">See a suggested split of whole cards between players, then choose whether to apply it.</p>
+          </div>
         </div>
-        <div id="board-status" class="board-status" role="status"></div>
         <div id="shuffle-panel" class="panel shuffle-panel" hidden></div>
         <div id="balance" class="balance" hidden></div>
         <div id="lanes" class="lanes"></div>
@@ -75,12 +79,19 @@
           <div class="notes-body">
             <label for="notes">A week of notes</label>
             <p id="notes-hint">One event per line, up to eight lines. Use A: or B: for the person who currently holds the task. Use roles or initials and leave out personal or health information.</p>
-            <textarea id="notes" rows="6" maxlength="1800" autocomplete="off" spellcheck="false" autocorrect="off" aria-describedby="notes-hint" placeholder="A: I noticed the room booking was missing and set a reminder."></textarea>
+            <textarea id="notes" rows="6" maxlength="1800" autocomplete="off" spellcheck="false" autocorrect="off" aria-describedby="notes-hint notes-privacy" placeholder="A: I noticed the room booking was missing and set a reminder."></textarea>
+            <p id="notes-privacy">Notes stay on this device. Close or reload this tab, or use Clear session, to clear notes, cards, shuffle suggestions and approvals.</p>
             <div class="notes-actions">
-              <button class="button primary" id="generate" type="button">Enable local AI</button>
-              <button class="button outline" id="draft" type="button">Make a rules draft</button>
+              <div>
+                <button class="button outline" id="draft" type="button" aria-describedby="draft-hint">Make a rules draft</button>
+                <p id="draft-hint">Make cards from your own notes right away using matching words.</p>
+              </div>
+              <div>
+                <button class="button primary" id="generate" type="button" aria-describedby="ai-setup ai-hint">Enable local AI</button>
+                <p id="ai-setup">Use AI on this device with WebGPU. The first setup downloads about 335 MiB of model files, plus the code to run them.</p>
+              </div>
             </div>
-            <p id="ai-hint" role="status">Try a sample now. Local AI is optional and downloads model files on first use.</p>
+            <p id="ai-hint" role="status"></p>
           </div>
         </details>
         <details class="panel charter-panel" id="charter" hidden>
@@ -91,7 +102,8 @@
               <label><input type="checkbox" id="approve-a"> Player A agrees</label>
               <label><input type="checkbox" id="approve-b"> Player B agrees</label>
             </div>
-            <button class="button primary" id="export" disabled type="button">Download charter PNG <span aria-hidden="true">↓</span></button>
+            <button class="button primary" id="export" disabled type="button" aria-describedby="export-contents charter-hint">Download charter PNG <span aria-hidden="true">↓</span></button>
+            <p id="export-contents">Save an image on this device with each player’s total points, assigned card titles, triggers and follow-ups.</p>
             <p id="charter-hint" role="status">Assign every card and confirm both players agree.</p>
           </div>
         </details>
