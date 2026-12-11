@@ -67,7 +67,7 @@ test('shuffle finds the minimum gap and keeps the fewest possible handoffs', () 
   assert.equal(proposeShuffle(next.cards).changes, 0);
 });
 
-test('all published fictional outputs resolve to a grounded deck and a question', () => {
+test('all published sample outputs resolve to a grounded deck and a question', () => {
   const fixtures = JSON.parse(readFileSync(new URL('../src/sample-decks.json', import.meta.url), 'utf8'));
   for (const scene of scenes) {
     const { cards, event } = resolveDeck(scene.notes, fixtures[scene.id]);

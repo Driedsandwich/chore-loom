@@ -223,8 +223,8 @@ function renderCard(card: Card) {
 }
 
 function renderBoard() {
-  caption.textContent = currentLabel || 'Two players, one screen. Start with a fictional week.';
-  get('notes-summary').textContent = sceneId ? 'Fictional weekly notes' : 'Weekly notes';
+  caption.textContent = currentLabel || 'Two players, one screen. Start with an example week.';
+  get('notes-summary').textContent = sceneId ? 'Sample weekly notes' : 'Weekly notes';
   for (const child of sceneRow.querySelectorAll<HTMLButtonElement>('button')) {
     child.setAttribute('aria-pressed', String(child.dataset.scene === sceneId));
   }
@@ -299,7 +299,7 @@ function loadScene(scene: (typeof scenes)[number], focusBoard = false) {
     showStatus(`${count} ${count === 1 ? 'card' : 'cards'} dealt to this week’s board. Use “Move…” to hand a card to the other player.`);
   } catch {
     setDeck({ cards: [], event: '' }, scene.group);
-    showStatus('Sample output unavailable. You can still read the fictional notes.');
+    showStatus('Sample output unavailable. You can still read the sample notes.');
   }
   revealBoard({ focus: focusBoard, smooth: true });
 }
@@ -337,7 +337,7 @@ exportButton.onclick = async () => {
   const exportSession = session;
   try {
     const scene = scenes.find(item => item.id === sceneId);
-    const blob = await charterPNG(cards, scene ? `Fictional week · ${scene.name}` : 'Our next week');
+    const blob = await charterPNG(cards, scene ? `Example week · ${scene.name}` : 'Our next week');
     if (exportSession !== session) return;
     const link = node('a');
     const url = URL.createObjectURL(blob);

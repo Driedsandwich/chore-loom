@@ -4,17 +4,17 @@
 
 ## Submission description
 
-Women and girls in households and student teams often carry the work that keeps a group running, including spotting what is missing, checking options and remembering to follow up. Chore Loom turns a week of English notes into evidence-linked cards. Two people share one screen and hand over the whole card, from the trigger to the follow-up. They can try a suggested split and export an agreed charter as an image. Three fictional weeks let one person play both roles. The board makes the hidden steps discussable and gives players a way to record who will take each next step.
+Women and girls in households and student teams often carry the work that keeps a group running, including spotting what is missing, checking options and remembering to follow up. Chore Loom turns a week of English notes into evidence-linked cards. Two people share one screen and hand over the whole card, from the trigger to the follow-up. They can try a suggested split and export an agreed charter as an image. Three example weeks let one person play both roles. The board makes the hidden steps discussable and gives players a way to record who will take each next step.
 
 ## Try it in 30 seconds
 
-1. Select **Try a sample** to deal the four fictional **Festival team** cards and scroll to the board. The message above the cards shows how many were dealt and points to **Move…**. You can also pick one of the two other fictional weeks on the board.
+1. Select **Try a sample** to deal the four **Festival team** sample cards and scroll to the board. The message above the cards shows how many were dealt and points to **Move…**. You can also pick one of the two other example weeks on the board.
 2. Open **Source · line 1** to see the original sentence and how its weight was counted. Drag a card to the other player or use its **Move** menu. The point totals update as the whole card moves.
 3. Select **Draw a shuffle** for a question and a suggested split of whole cards between players. **Try this split** applies the suggestion. Under **Make a team charter**, both players can confirm and download a PNG once all cards are assigned. The PNG contains each player’s total points, assigned card titles, triggers and follow-ups.
 
 ## How the AI and rules work
 
-- **Sample mode and your own notes.** Play a fictional week right away in Sample mode. To try your own notes right away, open **Use your own notes** and select **Make a rules draft**. Both options work during AI setup and on browsers without WebGPU.
+- **Sample mode and your own notes.** Play an example week right away in Sample mode. To try your own notes right away, open **Use your own notes** and select **Make a rules draft**. Both options work during AI setup and on browsers without WebGPU.
 - **Local AI.** To turn your own notes into cards with AI on this device, select **Enable local AI**. The first setup downloads about 335 MB of model files (weight shards and tokenizer files) plus the WebGPU runtime. Once ready, select **Generate AI cards**. WebLLM 0.2.89 runs `Qwen3-0.6B-q4f16_1-MLC` in a browser worker over WebGPU with `shader-f16` support. The model reads numbered activity lines, names the cards, proposes descriptions for Notice, Plan, Remember and Do, and writes a question for the handoff. The selected model has 0.6B parameters. WebLLM lists 1,403.34 MB estimated VRAM. [WebLLM package](https://github.com/mlc-ai/web-llm) · [MLC quantization](https://huggingface.co/mlc-ai/Qwen3-0.6B-q4f16_1-MLC)
 - **Model choice.** Qwen3-0.6B q4f16 was chosen for non-thinking structured instruction following and a 1,403.34 MB WebLLM estimate. Qwen2.5-1.5B-Instruct q4f16 (1,629.75 MB) and Qwen3-0.6B q4f32 (1,924.98 MB) exceeded the approximately 1.5 GB target in the installed catalog.
 - **Rules.** The app sets ownership from `A:` and `B:` prefixes, attaches the original line and rejects duplicate or out-of-range source references. Each card earns 1 base point. Each Notice, Plan or Remember phase adds 1 when there is a matching verb in the source and the phase is presented as supported. If the model supplies generic wording, the board uses a matching phrase from the source. Inferred phrases with a source cue appear as **Possible** and are for discussion only. The score is a discussion aid. **Make a rules draft** extracts matching words without a model.
@@ -23,7 +23,7 @@ Women and girls in households and student teams often carry the work that keeps 
 
 ### Sample provenance
 
-All sample logs and chat-style notes are fictional and original. `src/sample-decks.json` stores the model’s extracted card fields and a separately generated shuffle question. Both were generated on a CPU with the official [Qwen3-0.6B Q8_0 GGUF](https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/tree/23749fefcc72300e3a2ad315e1317431b06b590a) and [llama.cpp b7918](https://github.com/ggml-org/llama.cpp/releases/tag/b7918). WebLLM and the CPU generator use quantizations of the same Qwen3-0.6B checkpoint. The browser uses the shared validation and scoring code to render these stored responses. Quantization and runtime differences may change live wording.
+All sample logs and chat-style notes are original. `src/sample-decks.json` stores the model’s extracted card fields and a separately generated shuffle question. Both were generated on a CPU with the official [Qwen3-0.6B Q8_0 GGUF](https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/tree/23749fefcc72300e3a2ad315e1317431b06b590a) and [llama.cpp b7918](https://github.com/ggml-org/llama.cpp/releases/tag/b7918). WebLLM and the CPU generator use quantizations of the same Qwen3-0.6B checkpoint. The browser uses the shared validation and scoring code to render these stored responses. Quantization and runtime differences may change live wording.
 
 To reproduce, download the pinned `Qwen3-0.6B-Q8_0.gguf` (SHA-256 `9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031`) and unpack the CPU build of llama.cpp. Then run from the source root:
 
@@ -70,9 +70,9 @@ npm run test:e2e
 
 ## Limits and AI disclosure
 
-Use short English notes with anonymous roles. Leave out personal or health information. The model can miss work, paraphrase poorly or over-interpret a sentence. The keyword rules cover a small vocabulary. A point total cannot establish whether a split is fair or predict a social outcome. This prototype offers no diagnosis, legal advice or safety guarantee. It is designed for one screen with two players or one person playing a fictional sample. Sample mode was verified in Chromium. Live inference still needs a run on hardware that supports `shader-f16`.
+Use short English notes with anonymous roles. Leave out personal or health information. The model can miss work, paraphrase poorly or over-interpret a sentence. The keyword rules cover a small vocabulary. A point total cannot establish whether a split is fair or predict a social outcome. This prototype offers no diagnosis, legal advice or safety guarantee. It is designed for one screen with two players or one person playing a sample. Sample mode was verified in Chromium. Live inference still needs a run on hardware that supports `shader-f16`.
 
-AI tools helped design and build Chore Loom. OpenAI Codex assisted with product design, code, test creation and documentation. OpenAI ImageGen generated the design mockups. The shipped board graphics, fictional input notes and project code were created for this project. The Qwen sample answers were produced on a CPU as described above.
+AI tools helped design and build Chore Loom. OpenAI Codex assisted with product design, code, test creation and documentation. OpenAI ImageGen generated the design mockups. The shipped board graphics, sample input notes and project code were created for this project. The Qwen sample answers were produced on a CPU as described above.
 
 ## Licenses
 

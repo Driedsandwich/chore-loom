@@ -35,7 +35,7 @@ test('production Sample mode loads one click, shows evidence, and clears', async
   await expect(page.locator('[data-card]')).toHaveCount(4);
   await expect(page.locator('.balance-summary')).toContainText('A 9 pts · B 3 pts');
   await expect(page.locator('.balance-note')).toContainText('“Possible” steps are for discussion only.');
-  await expect(page.getByText('Student club · fictional week · CPU-generated sample')).toBeVisible();
+  await expect(page.getByText('Student club · example week · CPU-generated sample')).toBeVisible();
   await card.getByText('Source · line 1').click();
   await expect(card.getByText(/A: On Monday I noticed the print deadline/)).toBeVisible();
   await expect(card.getByText(/1 base.*points?\./)).toBeVisible();
@@ -53,7 +53,7 @@ test('production Sample mode loads one click, shows evidence, and clears', async
   expect(outside).toEqual([]);
 });
 
-test('each fictional scene loads a CPU-generated deck with both players', async ({ page }) => {
+test('each sample scene loads a CPU-generated deck with both players', async ({ page }) => {
   await page.goto('./');
   for (const name of ['Student sharehouse', 'Working household', 'Festival team']) {
     const scene = page.getByRole('button', { name, exact: true });
@@ -155,7 +155,7 @@ test('Sample mode stays playable during the optional model load', async ({ page 
   await page.goto('./?loading');
   await page.getByRole('button', { name: 'Use your own notes' }).click();
   const enable = page.getByRole('button', { name: 'Enable local AI' });
-  await expect(enable).toHaveAccessibleDescription(/335 MiB of model files/);
+  await expect(enable).toHaveAccessibleDescription(/335 MB of model files/);
   await enable.click();
   await expect(page.locator('#mode')).toHaveText('Sample mode');
   await expect(page.getByText(/while AI loads \(0%\)/)).toBeVisible();

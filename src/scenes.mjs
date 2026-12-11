@@ -2,7 +2,7 @@ export const scenes = [
   {
     id: 'festival',
     name: 'Festival team',
-    group: 'Student club · fictional week',
+    group: 'Student club · example week',
     notes: [
       'A: On Monday I noticed the print deadline, checked the poster sizes, and reminded the team before B printed the signs.',
       'A: On Wednesday I noticed a quiet volunteer had no speaking slot and arranged a rehearsal.',
@@ -13,7 +13,7 @@ export const scenes = [
   {
     id: 'household',
     name: 'Working household',
-    group: 'Shared home · fictional week',
+    group: 'Shared home · example week',
     notes: [
       'A: On Monday I noticed we were low on detergent, compared refill sizes, and remembered to add it to the list.',
       'B: On Wednesday I bought the detergent and put it away.',
@@ -24,7 +24,7 @@ export const scenes = [
   {
     id: 'sharehouse',
     name: 'Student sharehouse',
-    group: 'Shared home · fictional group chat',
+    group: 'Shared home · example group chat',
     notes: [
       'A: Mon — I noticed we have one bin bag left. I checked which size fits and added it to the list.',
       'B: Tue — I bought a roll of bin bags and put it under the sink.',
