@@ -1,13 +1,13 @@
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   color: #2d203a;
-  background: #faf6f0;
+  background: var(--paper);
   font-synthesis: none;
   --ink: #2d203a;
   --muted: #62556a;
   --plum: #56347c;
-  --paper: #faf6f0;
-  --white: #fffdf9;
+  --paper: #f6f7f9;
+  --white: #ffffff;
   --lilac: #e9dbf8;
   --sage: #dee9d0;
   --gold: #f8dd91;
@@ -71,10 +71,10 @@ h1, h2, h3, h4 { font-family: var(--display); }
 .back-card { top: 31px; left: 3%; transform: rotate(-9deg); background: var(--gold); }
 .front-card { top: 101px; right: 3%; transform: rotate(7deg); background: var(--lilac); }
 .art-index { display: flex; justify-content: space-between; align-items: center; gap: 4px; font-size: clamp(8px, .85vw, 11px); letter-spacing: .10em; font-weight: 850; white-space: nowrap; border-bottom: 1px solid #2d203a38; padding-bottom: 10px; }
-.art-index span:last-child { display: inline-block; letter-spacing: 0; background: #fffdf9ad; padding: 4px 8px; border-radius: 99px; }
+.art-index span:last-child { display: inline-block; letter-spacing: 0; background: #ffffffad; padding: 4px 8px; border-radius: 99px; }
 .art-title { display: flex; align-items: center; gap: .48em; margin: 12px 0; font: bold clamp(22px, 2.6vw, 40px)/.97 var(--display); letter-spacing: -.055em; }
-.art-icon { display: grid; place-items: center; flex: 0 0 1.47em; aspect-ratio: 1; border: 1.5px solid var(--ink); border-radius: 12px; background: #fffdf96b; font: 700 .88em/1 system-ui; }
-.art-rows { display: flex; align-items: baseline; gap: 7px; padding: 5px 7px; margin-top: 5px; border-radius: 6px; background: #fffdf9b8; font-size: clamp(8px, .94vw, 12px); }
+.art-icon { display: grid; place-items: center; flex: 0 0 1.47em; aspect-ratio: 1; border: 1.5px solid var(--ink); border-radius: 12px; background: #ffffff6b; font: 700 .88em/1 system-ui; }
+.art-rows { display: flex; align-items: baseline; gap: 7px; padding: 5px 7px; margin-top: 5px; border-radius: 6px; background: #ffffffb8; font-size: clamp(8px, .94vw, 12px); }
 .art-rows span { font-weight: 800; }
 .spark { position: absolute; color: var(--plum); font-size: 31px; line-height: 1; }
 .spark-one { right: 9%; top: 5%; }
@@ -107,7 +107,7 @@ h1, h2, h3, h4 { font-family: var(--display); }
 .lanes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
 .lane { border: 1px solid #d4c6db; border-radius: 14px; min-width: 0; background: #fdf9fd; }
 .lane.owner-B { background: #f8faf4; border-color: #c5d0bb; }
-.lane.owner-open { background: #fffbf2; border-color: #d9caaa; grid-column: 1 / -1; }
+.lane.owner-open { background: var(--paper); border-color: #d9caaa; grid-column: 1 / -1; }
 .lane.drop-target { outline: 3px solid var(--plum); outline-offset: 3px; }
 .lane-header { display: flex; align-items: center; justify-content: space-between; border-radius: 13px 13px 0 0; padding: 11px 13px; background: var(--lilac); }
 .owner-B .lane-header { background: var(--sage); }
@@ -126,7 +126,7 @@ h1, h2, h3, h4 { font-family: var(--display); }
 .point-badge { background: #f1e7f8; color: var(--plum); }
 .card-stages { display: grid; gap: 4px; margin: 11px 0; }
 .stage { display: grid; grid-template-columns: 105px minmax(0, 1fr); gap: 9px; font-size: 13px; padding: 4px 7px; background: #f5eff7; border-radius: 5px; }
-.stage-execute { background: #f3f0e9; }
+.stage-execute { background: #eef0f3; }
 .stage dt { display: flex; gap: 5px; align-items: baseline; font-weight: 750; white-space: nowrap; }
 .stage-mark { width: 13px; color: var(--plum); text-align: center; }
 .stage dd { margin: 0; overflow-wrap: anywhere; }
@@ -143,7 +143,7 @@ h1, h2, h3, h4 { font-family: var(--display); }
 .notes-body, .charter-body { padding: 2px 15px 15px; }
 .notes-body > label { font-weight: 800; font-size: 14px; }
 .notes-body p, .charter-body p { color: var(--muted); font-size: 13px; line-height: 1.5; margin-top: 6px; }
-textarea { display: block; margin: 10px 0; width: 100%; border-radius: 8px; border: 1px solid #c7b7d0; padding: 9px 10px; resize: vertical; line-height: 1.5; font-size: 14px; background: #fcf8fd; }
+textarea { display: block; margin: 10px 0; width: 100%; border-radius: 8px; border: 1px solid #c7b7d0; padding: 9px 10px; resize: vertical; line-height: 1.5; font-size: 14px; background: var(--white); }
 .notes-actions, .panel-actions, .charter-checks { display: flex; flex-wrap: wrap; gap: 8px; }
 .notes-actions { margin-top: 12px; gap: 12px 20px; }
 .notes-actions > div { flex: 1 1 235px; }

@@ -49,7 +49,7 @@ export async function charterPNG(cards: Card[], caption: string) {
   });
   canvas.height = 308 + Math.max(75, ...owners.map(player => player.height));
 
-  context.fillStyle = '#faf6f0';
+  context.fillStyle = '#f6f7f9';
   context.fillRect(0, 0, width, canvas.height);
   context.fillStyle = '#2d203a';
   context.font = 'bold 20px system-ui';

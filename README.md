@@ -70,7 +70,7 @@ npm run test:e2e
 
 ## Limits and AI disclosure
 
-Use short English notes with anonymous roles. Leave out personal or health information. The model can miss work, paraphrase poorly or over-interpret a sentence. The keyword rules cover a small vocabulary. A point total cannot establish whether a split is fair or predict a social outcome. This prototype offers no diagnosis, legal advice or safety guarantee. It is designed for one screen with two players or one person playing a sample. Sample mode was verified in Chromium. Live inference still needs a run on hardware that supports `shader-f16`.
+Use short English notes with anonymous roles. Leave out personal or health information. The model can miss work, paraphrase poorly or over-interpret a sentence. The keyword rules cover a small vocabulary. A point total cannot establish whether a split is fair or predict a social outcome. This prototype offers no diagnosis, legal advice or safety guarantee. It is designed for one screen with two players or one person playing a sample. Sample mode was verified in Chromium. Live inference needs a browser and GPU that support WebGPU with `shader-f16`; it ran on an Apple Silicon Mac in Chrome.
 
 AI tools helped design and build Chore Loom. OpenAI Codex assisted with product design, code, test creation and documentation. OpenAI ImageGen generated the design mockups. The shipped board graphics, sample input notes and project code were created for this project. The Qwen sample answers were produced on a CPU as described above.
 
