@@ -68,6 +68,8 @@ npm run build
 npm run test:e2e
 ```
 
+`npm run build` type-checks the TypeScript (`tsc --noEmit`) before Vite builds the site.
+
 ## Limits and AI disclosure
 
 Use short English notes with anonymous roles. Leave out personal or health information. The model can miss work, paraphrase poorly or over-interpret a sentence. The keyword rules cover a small vocabulary. A point total cannot establish whether a split is fair or predict a social outcome. This prototype offers no diagnosis, legal advice or safety guarantee. It is designed for one screen with two players or one person playing a sample. Sample mode was verified in Chromium. Live inference needs a browser and GPU that support WebGPU with `shader-f16`; it ran on an Apple Silicon Mac in Chrome.
