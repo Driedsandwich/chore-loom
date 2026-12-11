@@ -1,6 +1,0 @@
-# Chore Loom
-
-> A two-person board game for surfacing the mental load and making a handoff agreement. The site runs in the browser and leaves notes on the device.
-
-- [Tool contract](agent.json) describes the deterministic deck extractor. It runs locally through Node.js CLI or MCP stdio using the source checkout.
-- [Board](./) has a one-click fictional example and optional WebGPU inference for original notes.
