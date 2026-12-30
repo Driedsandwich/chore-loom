@@ -2,13 +2,13 @@
 
 **Advocacy & Social Impact** · A free, two-player web board game for sharing the work of noticing.
 
-## Submission description
+## What it is
 
 Women and girls in households and student teams often carry the work that keeps a group running, including spotting what is missing, checking options and remembering to follow up. Chore Loom turns a week of English notes into evidence-linked cards. Two people share one screen and hand over the whole card, from the trigger to the follow-up. They can try a suggested split and export an agreed charter as an image. Three example weeks let one person play both roles. The board makes the hidden steps discussable and gives players a way to record who will take each next step.
 
 ## Try it in 30 seconds
 
-1. Select **Try a sample** to deal the four **Festival team** sample cards and scroll to the board. The message above the cards shows how many were dealt and points to **Move…**. You can also pick one of the two other example weeks on the board.
+1. Open [Chore Loom](https://driedsandwich.github.io/chore-loom/) and select **Try a sample** to deal the four **Festival team** sample cards and scroll to the board. The message above the cards shows how many were dealt and points to **Move…**. You can also pick one of the two other example weeks on the board.
 2. Open **Source · line 1** to see the original sentence and how its weight was counted. Drag a card to the other player or use its **Move** menu. The point totals update as the whole card moves.
 3. Select **Draw a shuffle** for a question and a suggested split of whole cards between players. **Try this split** applies the suggestion. Under **Make a team charter**, both players can confirm and download a PNG once all cards are assigned. The PNG contains each player’s total points, assigned card titles, triggers and follow-ups.
 
@@ -35,7 +35,7 @@ The script uses Qwen's ChatML format with thinking disabled, temperature 0, seed
 
 ## Run and publish
 
-Requirements for rebuilding are Node.js 22.12+ and npm. Files in `dist/` are ready to serve. Use a static server for local preview and HTTPS for public WebGPU.
+You need Node.js 22.12+ and npm. `npm run build` creates the files to serve in `dist/`. Use a static server for local preview and HTTPS for public WebGPU.
 
 ```sh
 npm ci
@@ -44,7 +44,7 @@ npm run build
 npm run preview -- --base /chore-loom/
 ```
 
-At `http://localhost:4173/chore-loom/`, the preview serves the same relative asset structure used on a GitHub Pages project site. Deploy the contents of `dist/` as the Pages site artifact, including `.nojekyll`. The bundle inherits the repository path from its location. No server process is needed for the deployed app. The project URL and source repository are to be added by the submitting team after publishing. See [DEMO_SCRIPT.md](DEMO_SCRIPT.md) for the English recording script.
+At `http://localhost:4173/chore-loom/`, the preview serves the same relative asset structure used on a GitHub Pages project site. Deploy the contents of `dist/` as the Pages site artifact, including `.nojekyll`. The bundle inherits the repository path from its location. No server process is needed for the deployed app. See [DEMO_SCRIPT.md](DEMO_SCRIPT.md) for the English recording script.
 
 ### Local agent tools
 
