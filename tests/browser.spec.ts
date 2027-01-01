@@ -165,3 +165,16 @@ test('Sample mode stays playable during the optional model load', async ({ page 
   await expect(page.locator('[data-card]')).toHaveCount(0);
   await expect(page.locator('#generate')).toHaveText('Enable local AI');
 });
+
+test('undo in a new session cannot bring back replaced weekly notes', async ({ page }) => {
+  await page.goto('./');
+  const open = page.getByRole('button', { name: 'Use your own notes' });
+  const notes = page.getByLabel('A week of notes');
+  await open.click();
+  await notes.fill('A: I washed the towels.\nB: I bought milk.');
+  await notes.fill('B: I planned dinner.\nA: I cleaned the sink.');
+  await page.getByRole('button', { name: 'Clear session' }).click();
+  await open.click();
+  await notes.press('ControlOrMeta+z');
+  await expect(notes).toHaveValue('');
+});

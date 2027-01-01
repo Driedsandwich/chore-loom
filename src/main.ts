@@ -31,7 +31,7 @@ const balance = get('balance');
 const shuffle = get<HTMLButtonElement>('shuffle');
 const shufflePanel = get('shuffle-panel');
 const notesPanel = get<HTMLDetailsElement>('notes-panel');
-const notes = get<HTMLTextAreaElement>('notes');
+let notes = get<HTMLTextAreaElement>('notes');
 const charter = get<HTMLDetailsElement>('charter');
 const approveA = get<HTMLInputElement>('approve-a');
 const approveB = get<HTMLInputElement>('approve-b');
@@ -320,6 +320,10 @@ get('clear').onclick = () => {
   if (mode !== 'checking') mode = gpuAvailable ? 'off' : 'unsupported';
   sceneId = '';
   notes.value = '';
+  // An empty value alone can leave the previous session in the browser's undo history.
+  const freshNotes = notes.cloneNode(false) as HTMLTextAreaElement;
+  notes.replaceWith(freshNotes);
+  notes = freshNotes;
   notesPanel.open = false;
   setDeck({ cards: [], event: '' }, '');
   renderAI();
